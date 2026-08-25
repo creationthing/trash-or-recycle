@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A yes/no game for practicing what actually belongs in the Southington, Connecticut curbside recycling bin. 78 everyday items, one card at a time.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E7E8E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Trash or Recycle">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trash or Recycle">
+<meta property="og:description" content="78 everyday items. Does it go in the blue bin or the barrel? Southington, CT rules.">
+<meta property="og:url" content="https://kylegreen.art/">
+<meta property="og:image" content="https://kylegreen.art/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html{-webkit-text-size-adjust:100%}
+*{margin:0;padding:0}
+body{min-height:100dvh}
+</style>
+<style>
+/* Self-hosted so the page has no third-party requests. Files in fonts/.
+   Big Shoulders Display and Public Sans, both SIL Open Font License 1.1. */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;
+  src:url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/public-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:italic;font-weight:400;font-display:swap;
+  src:url("fonts/public-sans-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;
+  src:url("fonts/public-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:800;font-display:swap;
+  src:url("fonts/public-sans-latin-800-normal.woff2") format("woff2")}
+</style>
+</head>
+<body>
+<title>Trash or Recycle</title>
+<style>
+/* Self-hosted so the page has no third-party requests. Files in fonts/.
+   Big Shoulders Display and Public Sans, both SIL Open Font License 1.1. */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;
+  src:url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/public-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:italic;font-weight:400;font-display:swap;
+  src:url("fonts/public-sans-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;
+  src:url("fonts/public-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:800;font-display:swap;
+  src:url("fonts/public-sans-latin-800-normal.woff2") format("woff2")}
+</style>
+<style>
+:root{
+  --ground:#E7E8E1;
+  --ground-2:#DBDDD3;
+  --surface:#F8F7F1;
+  --ink:#17211C;
+  --ink-2:#525E56;
+  --rule:#C8CCBF;
+  --blue:#0A5B9E;
+  --blue-soft:#DCE9F3;
+  --green:#2C7A4B;
+  --green-soft:#DCEBDF;
+  --amber:#BC5424;
+  --amber-soft:#F4E2D6;
+  --plate:#F1EEE4;
+  --plate-rule:#D6D1C1;
+  --shadow:rgba(23,33,28,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#111512;
+    --ground-2:#181D19;
+    --surface:#1E241F;
+    --ink:#EAECE4;
+    --ink-2:#A0ADA3;
+    --rule:#333B35;
+    --blue:#63AEE9;
+    --blue-soft:#17303F;
+    --green:#63C68C;
+    --green-soft:#16301F;
+    --amber:#EC8A50;
+    --amber-soft:#2B1E16;
+    --shadow:rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111512;
+  --ground-2:#181D19;
+  --surface:#1E241F;
+  --ink:#EAECE4;
+  --ink-2:#A0ADA3;
+  --rule:#333B35;
+  --blue:#63AEE9;
+  --blue-soft:#17303F;
+  --green:#63C68C;
+  --green-soft:#16301F;
+  --amber:#EC8A50;
+  --amber-soft:#2B1E16;
+  --shadow:rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.wrap{
+  max-width:560px;margin:0 auto;padding:14px 18px 40px;
+  display:flex;flex-direction:column;gap:16px;min-height:100vh;min-height:100dvh;
+}
+
+/* ---- masthead ---- */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:2px solid var(--ink);padding-bottom:8px}
+.mast .place{font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;color:var(--ink-2);line-height:1.3}
+.tally{display:flex;gap:6px}
+.chip{display:flex;align-items:center;gap:5px;border:1.5px solid var(--rule);
+  border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;font-weight:800;
+  font-variant-numeric:tabular-nums;background:var(--surface)}
+.chip svg{width:13px;height:13px;flex:none}
+.chip.right{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--rule))}
+.chip.wrong{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,var(--rule))}
+
+/* ---- progress ---- */
+.meter{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--ink-2);
+  letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.bar{flex:1;height:5px;background:var(--ground-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);
+  border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.restart{display:inline-flex;align-items:center;gap:6px;flex:none;cursor:pointer;
+  border:1.5px solid var(--rule);background:var(--surface);color:var(--ink-2);
+  border-radius:999px;padding:5px 11px 5px 9px;
+  font:800 10px/1 "Public Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;
+  transition:color .15s,border-color .15s}
+.restart svg{width:13px;height:13px;flex:none}
+.restart:hover{color:var(--ink);border-color:var(--ink)}
+.restart:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.restart[hidden]{display:none}
+
+/* ---- card ---- */
+.stage{perspective:1400px;flex:1;display:flex;align-items:center;justify-content:center;
+  min-height:392px}
+.flipper{position:relative;width:100%;max-width:380px;aspect-ratio:41/50;
+  transform-style:preserve-3d;transition:transform .68s cubic-bezier(.5,.05,.2,1)}
+.flipper.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--surface);border:2px solid var(--ink);border-radius:10px;
+  box-shadow:0 10px 0 -4px var(--ground-2),0 16px 34px -18px var(--shadow);
+  overflow:hidden;display:flex;flex-direction:column}
+.face.b{transform:rotateY(180deg)}
+
+/* card: intro */
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;text-align:center;padding:26px 22px;position:relative}
+.intro::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 9px,color-mix(in srgb,var(--ink) 5%,transparent) 9px 10px);
+  opacity:.7}
+.intro>*{position:relative}
+.logo{font-family:"Big Shoulders Display","Public Sans",sans-serif;font-weight:800;
+  line-height:.86;letter-spacing:.005em;text-transform:uppercase;
+  font-size:clamp(46px,15vw,66px)}
+.logo .or{display:block;font-size:.38em;letter-spacing:.28em;color:var(--ink-2);
+  margin:.34em 0 .3em}
+.logo .t{color:var(--amber)}
+.logo .r{color:var(--green)}
+.tagline{margin-top:18px;font-size:13.5px;line-height:1.5;color:var(--ink-2);max-width:26ch}
+.stamp{margin-top:20px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:800;color:var(--ink-2);border:1.5px solid var(--rule);border-radius:4px;
+  padding:5px 9px}
+
+/* card: question */
+.qhead{display:flex;align-items:center;justify-content:space-between;
+  padding:9px 14px;border-bottom:1.5px solid var(--rule);
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--ink-2)}
+.plate{flex:1;display:flex;align-items:center;justify-content:center;
+  background:var(--plate);border-bottom:1.5px solid var(--plate-rule);padding:10px;
+  background-image:radial-gradient(circle at center,transparent 58%,rgba(90,86,70,.055) 100%)}
+.plate svg{width:min(90%,262px);height:auto;display:block}
+.qname{padding:16px 18px 20px;text-align:center}
+.qname h2{margin:0;font-family:"Big Shoulders Display","Public Sans",sans-serif;
+  font-weight:700;font-size:clamp(27px,7.4vw,34px);line-height:1.02;text-transform:uppercase;
+  text-wrap:balance;letter-spacing:.01em}
+.qname p{margin:7px 0 0;font-size:13px;color:var(--ink-2);line-height:1.45;font-style:italic}
+
+/* card: verdict */
+.verdict{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:24px 22px;gap:14px}
+.verdict.ok{background:var(--green-soft)}
+.verdict.no{background:var(--amber-soft)}
+.vart{width:min(86%,240px)}
+.vart svg{width:100%;height:auto;display:block}
+.vtitle{font-family:"Big Shoulders Display","Public Sans",sans-serif;font-weight:800;
+  text-transform:uppercase;line-height:.92;font-size:clamp(34px,10vw,46px);letter-spacing:.01em}
+.verdict.ok .vtitle{color:var(--green)}
+.verdict.no .vtitle{color:var(--amber)}
+.vcall{font-size:15px;font-weight:800;line-height:1.3;text-wrap:balance}
+.vwhy{font-size:13.5px;line-height:1.5;color:var(--ink-2);max-width:30ch;text-wrap:balance}
+
+/* ---- controls ---- */
+.ask{text-align:center;font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:800;color:var(--ink-2);min-height:16px}
+.controls{display:flex;gap:10px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;
+  font-family:"Big Shoulders Display","Public Sans",sans-serif;font-weight:700;
+  font-size:26px;text-transform:uppercase;letter-spacing:.03em;
+  padding:15px 12px 13px;border-radius:8px;border:2px solid var(--ink);
+  background:var(--surface);color:var(--ink);cursor:pointer;
+  transition:transform .12s,background .15s,color .15s;line-height:1}
+.btn svg{width:25px;height:25px;flex:none}
+.btn:hover{background:var(--ground-2)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.yes{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.yes:hover{filter:brightness(1.08)}
+.btn.solo{font-size:24px}
+.btn.solo:not(.yes):hover{background:var(--ink);color:var(--ground)}
+.btn.danger{border-color:var(--amber);color:var(--amber)}
+.btn.danger:hover{background:var(--amber);color:var(--surface)}
+.btn.quiet{font-size:20px;white-space:nowrap}
+.kbd{font-family:"Public Sans",sans-serif;font-size:10px;font-weight:800;opacity:.55;
+  letter-spacing:.06em}
+
+/* ---- summary ---- */
+.sum{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:26px 22px;gap:6px}
+.big{font-family:"Big Shoulders Display","Public Sans",sans-serif;font-weight:800;
+  font-size:76px;line-height:.86;font-variant-numeric:tabular-nums;color:var(--green)}
+.sumrow{display:flex;gap:22px;margin-top:14px}
+.sumrow div{font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:800;color:var(--ink-2)}
+.sumrow b{display:block;font-size:24px;letter-spacing:0;color:var(--ink);
+  font-variant-numeric:tabular-nums;margin-top:2px}
+
+/* ---- footer ---- */
+.foot{font-size:11px;line-height:1.55;color:var(--ink-2);border-top:1.5px solid var(--rule);
+  padding-top:10px}
+.foot a{color:var(--ink-2)}
+.foot button{background:none;border:none;padding:0;font:inherit;color:var(--ink-2);
+  text-decoration:underline;cursor:pointer}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+@media (max-width:400px){
+  .wrap{padding:10px 14px 28px}
+  .stage{min-height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flipper{transition:none}
+  .bar i{transition:none}
+  .rattle{animation:none !important}
+}
+.rattle{transform-origin:29px 71px;animation:shake .14s infinite alternate}
+@keyframes shake{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+</style>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="place">Southington, Connecticut<br>Curbside recycling drill</div>
+    <div class="tally">
+      <span class="chip right" id="chipRight">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.2 3.2L13 4.6"/></svg>
+        <span id="scoreRight">0</span>
+      </span>
+      <span class="chip wrong" id="chipWrong">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        <span id="scoreWrong">0</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="meter">
+    <span id="meterLabel">78 items</span>
+    <span class="bar"><i id="meterFill"></i></span>
+    <button type="button" class="restart" id="restartBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12.4A8.4 8.4 0 117.6 5.2"/><path d="M19.6 3.6v5.2h-5.2"/></svg>
+      Start over
+    </button>
+  </div>
+
+  <div class="stage">
+    <div class="flipper" id="flipper">
+      <div class="face a" id="faceA"></div>
+      <div class="face b" id="faceB"></div>
+    </div>
+  </div>
+
+  <p class="ask" id="ask" aria-live="polite"></p>
+  <div class="controls" id="controls"></div>
+
+  <footer class="foot">
+    Rules follow the Town of Southington / Tunxis Recycling curbside guide. When in doubt, the
+    town's rule of thumb is <em>if it isn't paper, cardboard, or a clean bottle, jar, can or tub, leave it out.</em>
+  </footer>
+</div>
+
+<script>
+const V = 'viewBox="0 0 120 120"';
+
+const ITEMS = [
+
+/* ============ BELONGS IN THE BIN ============ */
+{name:"Newspaper", recyclable:true,
+ why:"Newspaper is named right on the town's accepted list. Just keep it dry.",
+ art:`<svg ${V}><g transform="rotate(-5 60 60)"><rect x="18" y="28" width="84" height="62" rx="2" fill="#EFEBDF" stroke="#B5AF9E" stroke-width="2"/><rect x="25" y="35" width="70" height="11" fill="#3B4145"/><rect x="25" y="52" width="31" height="3.5" fill="#8E9599"/><rect x="25" y="60" width="31" height="3.5" fill="#8E9599"/><rect x="25" y="68" width="31" height="3.5" fill="#8E9599"/><rect x="25" y="76" width="20" height="3.5" fill="#8E9599"/><rect x="64" y="52" width="31" height="22" fill="#C6CBCE"/><rect x="64" y="79" width="31" height="3.5" fill="#8E9599"/></g></svg>`},
+
+{name:"Magazine", recyclable:true,
+ why:"Glossy magazines and catalogs are accepted mixed paper &mdash; the shine doesn't matter.",
+ art:`<svg ${V}><g transform="rotate(4 60 60)"><rect x="26" y="22" width="68" height="78" rx="2" fill="#F2EFE6" stroke="#B5AF9E" stroke-width="2"/><rect x="26" y="22" width="7" height="78" fill="#DAD4C2"/><rect x="38" y="30" width="48" height="34" fill="#2C6BA0"/><circle cx="62" cy="45" r="10" fill="#DDA92F"/><rect x="38" y="72" width="48" height="6" fill="#3B4145"/><rect x="38" y="83" width="34" height="4" fill="#9AA0A0"/><rect x="38" y="91" width="24" height="4" fill="#9AA0A0"/></g></svg>`},
+
+{name:"Junk mail", note:"envelopes, flyers, the plastic address window and all", recyclable:true,
+ why:"Junk mail and envelopes go in as mixed paper &mdash; the little window is fine.",
+ art:`<svg ${V}><rect x="16" y="34" width="88" height="56" rx="3" fill="#EFEBDF" stroke="#B5AF9E" stroke-width="2"/><path d="M16 37l44 30 44-30" fill="none" stroke="#B5AF9E" stroke-width="2"/><rect x="26" y="66" width="30" height="16" fill="#CBE2EA" stroke="#A2C8D6" stroke-width="1.5"/><rect x="78" y="42" width="18" height="14" fill="#C0472F"/></svg>`},
+
+{name:"Printer paper", note:"the pile from the office, staples and all", recyclable:true,
+ why:"Office paper is on the accepted list. Staples and paper clips come out at the mill.",
+ art:`<svg ${V}><path d="M30 20h44l16 16v64H30z" fill="#F7F6F1" stroke="#B5AF9E" stroke-width="2"/><path d="M74 20l16 16H74z" fill="#DAD4C2" stroke="#B5AF9E" stroke-width="2"/><g fill="#9AA0A0"><rect x="40" y="50" width="40" height="3.5"/><rect x="40" y="60" width="40" height="3.5"/><rect x="40" y="70" width="40" height="3.5"/><rect x="40" y="80" width="26" height="3.5"/></g></svg>`},
+
+{name:"Greeting card", note:"the plain kind &mdash; no glitter, no foil", recyclable:true,
+ why:"Plain cards are listed as accepted. Glittered or foil-coated ones are the exception.",
+ art:`<svg ${V}><path d="M60 30l34 12v50L60 80z" fill="#EFEBDF" stroke="#B5AF9E" stroke-width="2"/><path d="M60 30L26 42v50l34-12z" fill="#F8F7F1" stroke="#B5AF9E" stroke-width="2"/><path d="M43 56c0-5 7-6 7-1 0-5 7-4 7 1 0 5-7 10-7 10s-7-5-7-10z" fill="#C0472F"/></svg>`},
+
+{name:"Phone book", recyclable:true,
+ why:"Phone books are named on Southington's guide &mdash; straight in the bin.",
+ art:`<svg ${V}><rect x="24" y="30" width="72" height="58" rx="2" fill="#DDA92F" stroke="#A9801F" stroke-width="2"/><rect x="24" y="30" width="8" height="58" fill="#C08F1E"/><g fill="#F5F1E4"><rect x="38" y="40" width="46" height="7"/><rect x="38" y="54" width="34" height="4"/><rect x="38" y="62" width="34" height="4"/></g><rect x="24" y="88" width="72" height="6" fill="#EFEBDF" stroke="#B5AF9E" stroke-width="1.5"/></svg>`},
+
+{name:"Cereal box", note:"the box, not the crinkly bag inside", recyclable:true,
+ why:"Boxboard like a cereal box recycles &mdash; pull the plastic liner out and trash that.",
+ art:`<svg ${V}><rect x="36" y="18" width="48" height="84" rx="2" fill="#C0472F" stroke="#93331F" stroke-width="2"/><rect x="36" y="18" width="9" height="84" fill="#A63D26"/><rect x="49" y="26" width="28" height="9" fill="#F2EFE6"/><path d="M50 62a14 8 0 0028 0z" fill="#F2EFE6" stroke="#C9C4B4" stroke-width="1.5"/><ellipse cx="64" cy="62" rx="14" ry="5" fill="#DDA92F"/><path d="M77 58l6-8" stroke="#C2C8CD" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="83" cy="48" rx="4.5" ry="3" fill="#C2C8CD" transform="rotate(-40 83 48)"/><rect x="49" y="82" width="22" height="5" fill="#F2EFE6"/><rect x="49" y="91" width="14" height="4" fill="#E8A99C"/></svg>`},
+
+{name:"Cardboard shipping box", note:"broken down flat", recyclable:true,
+ why:"Corrugated cardboard is accepted &mdash; flatten it to about two feet by three.",
+ art:`<svg ${V}><path d="M14 40h92v44H14z" fill="#C29058" stroke="#96682F" stroke-width="2"/><path d="M14 40l16-14h60l16 14" fill="#D9B183" stroke="#96682F" stroke-width="2"/><path d="M45 40v44M75 40v44" stroke="#96682F" stroke-width="1.5"/><path d="M30 26v14M90 26v14" stroke="#96682F" stroke-width="1.5"/><rect x="52" y="52" width="16" height="7" rx="2" fill="#EFEBDF"/></svg>`},
+
+{name:"Toilet paper tube", recyclable:true,
+ why:"Cardboard tubes are just paper &mdash; in they go.",
+ art:`<svg ${V}><path d="M40 34h40v56H40z" fill="#C29058"/><ellipse cx="60" cy="90" rx="20" ry="8" fill="#B0803F"/><ellipse cx="60" cy="34" rx="20" ry="8" fill="#D9B183" stroke="#96682F" stroke-width="2"/><ellipse cx="60" cy="34" rx="11" ry="4.4" fill="#A5743C"/><path d="M40 34v56M80 34v56" stroke="#96682F" stroke-width="2"/></svg>`},
+
+{name:"Paper grocery bag", recyclable:true,
+ why:"Paper bags recycle. It's the plastic ones that never do.",
+ art:`<svg ${V}><path d="M32 34h56l-4 62a5 5 0 01-5 4H41a5 5 0 01-5-4z" fill="#D3A671" stroke="#96682F" stroke-width="2"/><path d="M32 34l7-13h42l7 13z" fill="#E4C193" stroke="#96682F" stroke-width="2"/><path d="M60 34v66" stroke="#B0803F" stroke-width="1.5"/><path d="M39 21v13M81 21v13" stroke="#96682F" stroke-width="1.5"/><path d="M44 60h32" stroke="#B0803F" stroke-width="1.5"/></svg>`},
+
+{name:"Shoebox", recyclable:true,
+ why:"A shoebox is boxboard, same as a cereal box.",
+ art:`<svg ${V}><rect x="20" y="52" width="80" height="38" rx="2" fill="#C29058" stroke="#96682F" stroke-width="2"/><rect x="16" y="40" width="88" height="15" rx="2" fill="#D9B183" stroke="#96682F" stroke-width="2"/><rect x="46" y="64" width="28" height="6" fill="#EFEBDF"/></svg>`},
+
+{name:"Soda 12-pack box", recyclable:true,
+ why:"Paperboard carton, cans out &mdash; both halves of that belong in the bin.",
+ art:`<svg ${V}><rect x="16" y="42" width="88" height="40" rx="2" fill="#C0472F" stroke="#93331F" stroke-width="2"/><rect x="16" y="42" width="88" height="10" fill="#A63D26"/><g fill="#F2EFE6"><circle cx="36" cy="66" r="7"/><circle cx="52" cy="66" r="7"/><circle cx="68" cy="66" r="7"/><circle cx="84" cy="66" r="7"/></g><rect x="46" y="34" width="28" height="9" rx="4" fill="none" stroke="#93331F" stroke-width="2"/></svg>`},
+
+{name:"Manila folder", recyclable:true,
+ why:"File folders count as office paper.",
+ art:`<svg ${V}><path d="M22 34h34l7 9h35v49H22z" fill="#DDBE7E" stroke="#A98A45" stroke-width="2"/><path d="M22 46h76v46H22z" fill="#E8CE96" stroke="#A98A45" stroke-width="2"/></svg>`},
+
+{name:"Tissue box", note:"empty, film torn out of the slot", recyclable:true,
+ why:"The cardboard box recycles once you rip the plastic film off the opening.",
+ art:`<svg ${V}><rect x="22" y="46" width="76" height="42" rx="2" fill="#3E9490" stroke="#2C6D6A" stroke-width="2"/><rect x="22" y="46" width="76" height="9" fill="#2C6D6A"/><ellipse cx="60" cy="52" rx="19" ry="6" fill="#1F5150"/><path d="M50 52c4-14 18-16 22-4-6-4-14-2-22 4z" fill="#F7F6F1"/><rect x="36" y="70" width="48" height="4" fill="#BFE2E0"/></svg>`},
+
+{name:"Wine bottle", note:"empty, cork out", recyclable:true,
+ why:"Glass bottles are accepted &mdash; rinse it and leave the cap or cork off.",
+ art:`<svg ${V}><path d="M52 22h16v18c0 6 10 10 10 22v34a4 4 0 01-4 4H46a4 4 0 01-4-4V62c0-12 10-16 10-22z" fill="#86AC86" stroke="#5E805E" stroke-width="2"/><rect x="50" y="18" width="20" height="8" rx="2" fill="#7A2E3A"/><rect x="44" y="66" width="32" height="22" fill="#EFEBDF"/><rect x="49" y="73" width="22" height="3" fill="#8E9599"/><rect x="49" y="79" width="14" height="3" fill="#8E9599"/></svg>`},
+
+{name:"Beer bottle", recyclable:true,
+ why:"Brown glass sorts the same as clear &mdash; rinse and drop it in.",
+ art:`<svg ${V}><path d="M53 24h14v14c0 6 9 10 9 20v34a4 4 0 01-4 4H48a4 4 0 01-4-4V58c0-10 9-14 9-20z" fill="#A3703F" stroke="#7A5227" stroke-width="2"/><rect x="51" y="20" width="18" height="7" rx="2" fill="#C2C8CD"/><rect x="46" y="64" width="28" height="20" rx="2" fill="#DDA92F"/><rect x="51" y="71" width="18" height="3" fill="#7A5227"/></svg>`},
+
+{name:"Pasta sauce jar", note:"rinsed out, lid off", recyclable:true,
+ why:"Glass food jars are accepted here &mdash; rinse it so it doesn't spoil the paper.",
+ art:`<svg ${V}><rect x="34" y="40" width="52" height="52" rx="6" fill="#C3DBE2" stroke="#93B3BC" stroke-width="2"/><path d="M38 58h44v30a4 4 0 01-4 4H42a4 4 0 01-4-4z" fill="#C0472F"/><rect x="38" y="30" width="44" height="12" rx="3" fill="#9AA2A8" stroke="#767D82" stroke-width="2"/><rect x="42" y="62" width="36" height="14" fill="#EFEBDF" opacity=".85"/></svg>`},
+
+{name:"Pickle jar", recyclable:true,
+ why:"Another glass jar &mdash; give it a rinse, toss the lid in too if it's metal.",
+ art:`<svg ${V}><rect x="36" y="34" width="48" height="60" rx="6" fill="#C3DBE2" stroke="#93B3BC" stroke-width="2"/><g fill="#7FA24E"><rect x="42" y="50" width="14" height="34" rx="7"/><rect x="60" y="56" width="14" height="30" rx="7"/><rect x="52" y="66" width="12" height="22" rx="6"/></g><rect x="40" y="24" width="40" height="12" rx="3" fill="#3E8A5C" stroke="#2C6641" stroke-width="2"/></svg>`},
+
+{name:"Aluminum soda can", recyclable:true,
+ why:"Cans are the most valuable thing in the bin. Empty it and in it goes.",
+ art:`<svg ${V}><path d="M40 34h40v54c0 4-9 6-20 6s-20-2-20-6z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="40" y="48" width="40" height="24" fill="#C0472F"/><ellipse cx="60" cy="34" rx="20" ry="7" fill="#DDE2E5" stroke="#8E969C" stroke-width="2"/><ellipse cx="60" cy="34" rx="7" ry="2.6" fill="#9AA2A8"/><rect x="45" y="55" width="30" height="4" fill="#F2EFE6"/></svg>`},
+
+{name:"Seltzer can", note:"the tall skinny kind", recyclable:true,
+ why:"Slim cans are aluminum too &mdash; same bin, no rinse needed.",
+ art:`<svg ${V}><path d="M46 24h28v66c0 3-6 5-14 5s-14-2-14-5z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="46" y="44" width="28" height="30" fill="#3E9490"/><ellipse cx="60" cy="24" rx="14" ry="5" fill="#DDE2E5" stroke="#8E969C" stroke-width="2"/><circle cx="60" cy="58" r="7" fill="#F2EFE6"/></svg>`},
+
+{name:"Soup can", note:"rinsed, label on", recyclable:true,
+ why:"Steel cans are accepted. The paper label can stay right on it.",
+ art:`<svg ${V}><path d="M38 36h44v50a4 4 0 01-4 4H42a4 4 0 01-4-4z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="38" y="46" width="44" height="32" fill="#C0472F"/><rect x="38" y="52" width="44" height="8" fill="#EFEBDF"/><ellipse cx="60" cy="36" rx="22" ry="7" fill="#DDE2E5" stroke="#8E969C" stroke-width="2"/></svg>`},
+
+{name:"Cat food can", note:"rinsed", recyclable:true,
+ why:"Small metal food cans count, as long as you rinse them out first.",
+ art:`<svg ${V}><path d="M34 56h52v24a5 5 0 01-5 5H39a5 5 0 01-5-5z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="34" y="62" width="52" height="15" fill="#7A5C9E"/><rect x="41" y="66" width="28" height="6" fill="#F2EFE6"/><ellipse cx="60" cy="56" rx="26" ry="8" fill="#DDE2E5" stroke="#8E969C" stroke-width="2"/><ellipse cx="60" cy="55" rx="10" ry="3.4" fill="none" stroke="#8E969C" stroke-width="2"/></svg>`},
+
+{name:"Water bottle", note:"empty, cap screwed back on", recyclable:true,
+ why:"A #1 plastic bottle &mdash; empty it and screw the cap back on before it goes in.",
+ art:`<svg ${V}><path d="M50 30h20v10c6 3 8 8 8 16v40a6 6 0 01-6 6H48a6 6 0 01-6-6V56c0-8 2-13 8-16z" fill="#CBE2EA" stroke="#93B3BC" stroke-width="2"/><rect x="49" y="20" width="22" height="12" rx="3" fill="#2C6BA0"/><rect x="44" y="66" width="32" height="16" fill="#3E9490" opacity=".8"/><path d="M42 56h36M42 62h36" stroke="#A2C8D6" stroke-width="2"/></svg>`},
+
+{name:"Two-liter soda bottle", recyclable:true,
+ why:"Same story as the water bottle &mdash; rinse, cap on, bin.",
+ art:`<svg ${V}><path d="M50 26h20v8c8 4 12 12 12 24v34c0 6-4 10-10 10H48c-6 0-10-4-10-10V58c0-12 4-20 12-24z" fill="#C2A88F" stroke="#96826D" stroke-width="2"/><rect x="49" y="16" width="22" height="12" rx="3" fill="#3B4145"/><rect x="40" y="62" width="40" height="22" fill="#C0472F" opacity=".9"/><path d="M38 78q10 6 22 0t22 0" fill="none" stroke="#96826D" stroke-width="2"/></svg>`},
+
+{name:"Milk jug", note:"rinsed", recyclable:true,
+ why:"A #2 jug is prime recycling &mdash; a quick rinse and it's ready.",
+ art:`<svg ${V}><path d="M50 24h20v9l14 13v50a6 6 0 01-6 6H42a6 6 0 01-6-6V46l14-13z" fill="#F5F5F1" stroke="#B7B7B0" stroke-width="2"/><rect x="48" y="15" width="24" height="10" rx="2" fill="#2C6BA0"/><path d="M66 52h11a4 4 0 014 4v14a4 4 0 01-4 4H66z" fill="#F1EEE4" stroke="#B7B7B0" stroke-width="2"/><rect x="42" y="66" width="20" height="20" rx="2" fill="#DCEEF3"/><path d="M46 72h12M46 78h8" stroke="#93B3BC" stroke-width="2"/></svg>`},
+
+{name:"Laundry detergent bottle", recyclable:true,
+ why:"The town's guide names detergent bottles by hand &mdash; anything under three gallons.",
+ art:`<svg ${V}><path d="M32 40h48a6 6 0 016 6v42a6 6 0 01-6 6H32a6 6 0 01-6-6V46a6 6 0 016-6z" fill="#D07A2E" stroke="#A55D1C" stroke-width="2"/><rect x="42" y="24" width="26" height="18" rx="4" fill="#E8A25C" stroke="#A55D1C" stroke-width="2"/><rect x="36" y="56" width="40" height="24" rx="2" fill="#F2EFE6"/><rect x="42" y="64" width="28" height="4" fill="#2C6BA0"/></svg>`},
+
+{name:"Shampoo bottle", note:"empty", recyclable:true,
+ why:"Also named on the town's list. Empty it, rinse it, cap it, bin it.",
+ art:`<svg ${V}><path d="M44 40h32c5 0 8 4 8 9v39a6 6 0 01-6 6H42a6 6 0 01-6-6V49c0-5 3-9 8-9z" fill="#3E9490" stroke="#2C6D6A" stroke-width="2"/><rect x="52" y="22" width="16" height="20" fill="#2C6D6A"/><path d="M52 22h20a6 6 0 010 12H60" fill="none" stroke="#8E969C" stroke-width="4"/><rect x="44" y="60" width="32" height="22" fill="#F2EFE6"/></svg>`},
+
+{name:"Yogurt cup", note:"rinsed", recyclable:true,
+ why:"Southington takes plastic tubs #1 through #7 &mdash; just rinse the yogurt out.",
+ art:`<svg ${V}><path d="M38 42h44l-6 46a5 5 0 01-5 4H49a5 5 0 01-5-4z" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><ellipse cx="60" cy="42" rx="22" ry="7" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="44" y="56" width="32" height="20" fill="#7A5C9E"/><circle cx="60" cy="66" r="6" fill="#F2EFE6"/></svg>`},
+
+{name:"Margarine tub", recyclable:true,
+ why:"Rigid plastic tub, accepted &mdash; wash it out or send it to the recycling clean.",
+ art:`<svg ${V}><path d="M28 50h64l-6 34a5 5 0 01-5 4H39a5 5 0 01-5-4z" fill="#DDA92F" stroke="#A9801F" stroke-width="2"/><ellipse cx="60" cy="50" rx="32" ry="9" fill="#F0D48A" stroke="#A9801F" stroke-width="2"/><ellipse cx="60" cy="50" rx="20" ry="5" fill="#DDA92F"/></svg>`},
+
+{name:"Ketchup bottle", note:"the plastic squeeze kind, rinsed", recyclable:true,
+ why:"Plastic condiment bottles are fine &mdash; rinse the last of it out.",
+ art:`<svg ${V}><path d="M46 32h28v10c6 4 8 10 8 18v34a6 6 0 01-6 6H44a6 6 0 01-6-6V60c0-8 2-14 8-18z" fill="#C0472F" stroke="#93331F" stroke-width="2"/><path d="M48 22h24v12H48z" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><rect x="44" y="62" width="32" height="22" fill="#F2EFE6"/><rect x="50" y="70" width="20" height="5" fill="#C0472F"/></svg>`},
+
+{name:"Peanut butter jar", note:"scraped and rinsed", recyclable:true,
+ why:"The plastic jar recycles once it's clean &mdash; a greasy one gets pulled back out.",
+ art:`<svg ${V}><rect x="34" y="40" width="52" height="52" rx="7" fill="#EFE9DC" stroke="#B7B7B0" stroke-width="2"/><path d="M38 56h44v32a4 4 0 01-4 4H42a4 4 0 01-4-4z" fill="#B07D3E"/><rect x="36" y="28" width="48" height="14" rx="3" fill="#2C6BA0" stroke="#1E4C74" stroke-width="2"/><rect x="42" y="62" width="36" height="12" fill="#EFE9DC" opacity=".9"/></svg>`},
+
+{name:"Salad dressing bottle", recyclable:true,
+ why:"Plastic bottle, rinsed &mdash; in it goes.",
+ art:`<svg ${V}><path d="M50 30h20v12c6 4 8 8 8 16v34a6 6 0 01-6 6H48a6 6 0 01-6-6V58c0-8 2-12 8-16z" fill="#CBE2EA" stroke="#93B3BC" stroke-width="2"/><rect x="49" y="20" width="22" height="12" rx="3" fill="#3E8A5C"/><path d="M42 70h36v18a6 6 0 01-6 6H48a6 6 0 01-6-6z" fill="#C29A4E"/><rect x="42" y="60" width="36" height="10" fill="#EFEBDF"/></svg>`},
+
+{name:"Berry clamshell", note:"the clear plastic box, rinsed", recyclable:true,
+ why:"Clear #1 clamshells are accepted &mdash; rinse and drop the whole thing in.",
+ art:`<svg ${V}><rect x="24" y="46" width="72" height="42" rx="5" fill="#DCEEF3" stroke="#93B3BC" stroke-width="2"/><path d="M24 60h72" stroke="#93B3BC" stroke-width="2"/><g fill="#B0355C"><circle cx="42" cy="74" r="8"/><circle cx="60" cy="76" r="8"/><circle cx="78" cy="73" r="8"/></g><path d="M34 46h52" stroke="#A2C8D6" stroke-width="3"/></svg>`},
+
+{name:"Plastic takeout container", note:"washed out", recyclable:true,
+ why:"A rigid plastic container recycles &mdash; but only if it's actually clean.",
+ art:`<svg ${V}><rect x="22" y="48" width="76" height="36" rx="4" fill="#DCEEF3" stroke="#93B3BC" stroke-width="2"/><rect x="18" y="40" width="84" height="12" rx="4" fill="#EDF6F8" stroke="#93B3BC" stroke-width="2"/><path d="M34 60h52M34 70h52" stroke="#B6D2DA" stroke-width="2"/></svg>`},
+
+/* ============ KEEP IT OUT ============ */
+{name:"Ziplock bag", note:"used, crumbs still in it", recyclable:false,
+ why:"Any stretchy plastic bag wraps around the sorting machines. Store drop-off only.",
+ art:`<svg ${V}><path d="M28 36h64v52a6 6 0 01-6 6H34a6 6 0 01-6-6z" fill="#E4F0F4" stroke="#9FBEC6" stroke-width="2" opacity=".95"/><path d="M28 36h64v9H28z" fill="#CBE2EA" stroke="#9FBEC6" stroke-width="2"/><path d="M32 41h56" stroke="#7FA6B0" stroke-width="2" stroke-dasharray="3 3"/><g fill="#C29A4E"><circle cx="48" cy="80" r="4"/><circle cx="62" cy="85" r="3"/><circle cx="74" cy="78" r="3.5"/></g><path d="M40 52q10 8 20 0t20 4" fill="none" stroke="#B6D2DA" stroke-width="2"/></svg>`},
+
+{name:"Plastic grocery bag", recyclable:false,
+ why:"The single worst thing for the bin &mdash; take them back to the supermarket rack.",
+ art:`<svg ${V}><path d="M34 40h52l6 50a6 6 0 01-6 7H34a6 6 0 01-6-7z" fill="#E4F0F4" stroke="#9FBEC6" stroke-width="2"/><path d="M42 40V28a8 8 0 0116 0v12M62 40V28a8 8 0 0116 0v12" fill="none" stroke="#9FBEC6" stroke-width="3"/><path d="M40 58q12 10 24 0t18 6" fill="none" stroke="#B6D2DA" stroke-width="2"/></svg>`},
+
+{name:"Cling wrap", recyclable:false,
+ why:"Thin film jams the equipment &mdash; it belongs in the trash barrel.",
+ art:`<svg ${V}><rect x="16" y="56" width="72" height="26" rx="4" fill="#2C6BA0" stroke="#1E4C74" stroke-width="2"/><path d="M16 56h72l-7-11H23z" fill="#4C8AC0" stroke="#1E4C74" stroke-width="2"/><rect x="28" y="63" width="40" height="8" rx="2" fill="#F2EFE6"/><ellipse cx="88" cy="69" rx="7" ry="13" fill="#DCE9F0" stroke="#9FBEC6" stroke-width="2"/><path d="M92 58q16 4 15 15t-15 12-12-10" fill="#E9F3F6" stroke="#9FBEC6" stroke-width="2" opacity=".95"/></svg>`},
+
+{name:"Bubble wrap", recyclable:false,
+ why:"Same family as plastic bags &mdash; film plastic, so it stays out.",
+ art:`<svg ${V}><rect x="22" y="34" width="76" height="56" rx="4" fill="#E4F0F4" stroke="#9FBEC6" stroke-width="2"/><g fill="#CBE2EA" stroke="#A6C6CF" stroke-width="1.4"><circle cx="36" cy="48" r="7"/><circle cx="54" cy="48" r="7"/><circle cx="72" cy="48" r="7"/><circle cx="90" cy="48" r="6"/><circle cx="36" cy="66" r="7"/><circle cx="54" cy="66" r="7"/><circle cx="72" cy="66" r="7"/><circle cx="90" cy="66" r="6"/><circle cx="44" cy="82" r="6"/><circle cx="62" cy="82" r="6"/><circle cx="80" cy="82" r="6"/></g></svg>`},
+
+{name:"Chip bag", recyclable:false,
+ why:"Chip bags are foil and plastic fused together &mdash; nothing can pull them apart.",
+ art:`<svg ${V}><path d="M34 32h52v56H34z" fill="#DDA92F" stroke="#A9801F" stroke-width="2"/><path d="M34 32l-8 6 8 6-8 6 8 6M86 32l8 6-8 6 8 6-8 6" fill="none" stroke="#A9801F" stroke-width="2"/><path d="M34 88l-8 6 8 6M86 88l8 6-8 6" fill="none" stroke="#A9801F" stroke-width="2"/><ellipse cx="60" cy="60" rx="18" ry="12" fill="#C0472F"/><rect x="44" y="56" width="32" height="6" fill="#F2EFE6"/></svg>`},
+
+{name:"Styrofoam cup", recyclable:false,
+ why:"Foam has no market in Connecticut &mdash; every piece of it is trash.",
+ art:`<svg ${V}><path d="M36 34h48l-7 54a6 6 0 01-6 5H49a6 6 0 01-6-5z" fill="#F5F3EC" stroke="#C4C0B4" stroke-width="2"/><ellipse cx="60" cy="34" rx="24" ry="8" fill="#FBFAF6" stroke="#C4C0B4" stroke-width="2"/><g fill="#DDD9CD"><circle cx="50" cy="56" r="2"/><circle cx="60" cy="64" r="2"/><circle cx="70" cy="54" r="2"/><circle cx="56" cy="76" r="2"/><circle cx="67" cy="78" r="2"/></g></svg>`},
+
+{name:"Styrofoam takeout box", recyclable:false,
+ why:"Foam clamshells are trash here, greasy or not.",
+ art:`<svg ${V}><path d="M20 62h80v22a5 5 0 01-5 5H25a5 5 0 01-5-5z" fill="#EAE7DC" stroke="#C4C0B4" stroke-width="2"/><path d="M20 62V46a5 5 0 015-5h70a5 5 0 015 5v16z" fill="#F8F6F0" stroke="#C4C0B4" stroke-width="2"/><path d="M20 62h80" stroke="#C4C0B4" stroke-width="2"/><rect x="50" y="57" width="20" height="10" rx="4" fill="#EAE7DC" stroke="#C4C0B4" stroke-width="2"/><g fill="#DBD7CA"><circle cx="34" cy="75" r="2"/><circle cx="60" cy="79" r="2"/><circle cx="86" cy="73" r="2"/><circle cx="40" cy="51" r="2"/><circle cx="76" cy="50" r="2"/></g></svg>`},
+
+{name:"Foam egg carton", recyclable:false,
+ why:"It's foam &mdash; trash. A cardboard egg carton would be a different answer.",
+ art:`<svg ${V}><path d="M20 66h80v20a5 5 0 01-5 5H25a5 5 0 01-5-5z" fill="#EAE7DC" stroke="#C4C0B4" stroke-width="2"/><path d="M20 66c0-5 4-8 4-8h72s4 3 4 8z" fill="#F8F6F0" stroke="#C4C0B4" stroke-width="2"/><g fill="#F8F6F0" stroke="#C4C0B4" stroke-width="2"><path d="M25 58a11 11 0 0122 0z"/><path d="M49 58a11 11 0 0122 0z"/><path d="M73 58a11 11 0 0122 0z"/></g><path d="M20 76h80" stroke="#D8D4C6" stroke-width="2"/><g fill="#D8D4C6"><circle cx="38" cy="83" r="1.8"/><circle cx="60" cy="85" r="1.8"/><circle cx="82" cy="82" r="1.8"/></g></svg>`},
+
+{name:"Pizza box", recyclable:false,
+ why:"Southington lists pizza boxes as keep-out &mdash; grease ruins the paper fibers.",
+ art:`<svg ${V}><rect x="20" y="46" width="80" height="42" rx="3" fill="#C29058" stroke="#96682F" stroke-width="2"/><rect x="20" y="46" width="80" height="9" fill="#D9B183"/><g fill="#A5743C" opacity=".8"><ellipse cx="44" cy="70" rx="10" ry="7"/><ellipse cx="70" cy="76" rx="8" ry="5"/><ellipse cx="80" cy="64" rx="6" ry="4"/></g><rect x="42" y="58" width="36" height="6" fill="#C0472F"/></svg>`},
+
+{name:"Paper coffee cup", recyclable:false,
+ why:"Hot cups are paper with a plastic lining fused inside &mdash; trash, lid and all.",
+ art:`<svg ${V}><path d="M38 38h44l-6 52a6 6 0 01-6 5H50a6 6 0 01-6-5z" fill="#F7F6F1" stroke="#B7B7B0" stroke-width="2"/><rect x="38" y="56" width="42" height="18" fill="#C29058"/><path d="M32 34h56v9H32z" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><rect x="50" y="28" width="20" height="7" rx="3" fill="#3B4145"/></svg>`},
+
+{name:"Plastic coffee lid", recyclable:false,
+ why:"Small flat plastic falls straight through the sorting screens. Trash.",
+ art:`<svg ${V}><ellipse cx="60" cy="62" rx="38" ry="16" fill="#3B4145"/><ellipse cx="60" cy="56" rx="38" ry="16" fill="#565E63" stroke="#2A2F32" stroke-width="2"/><ellipse cx="60" cy="56" rx="26" ry="10" fill="#464D51"/><path d="M60 48c6 0 9 3 9 6s-4 5-9 5-9-2-9-5 3-6 9-6z" fill="#2A2F32"/></svg>`},
+
+{name:"Plastic straw", recyclable:false,
+ why:"Too small and too light &mdash; it never makes it through the sort.",
+ art:`<svg ${V}><path d="M42 96V60a10 10 0 0110-10h10" fill="none" stroke="#C0472F" stroke-width="9" stroke-linecap="round"/><path d="M62 50h20" stroke="#C0472F" stroke-width="9" stroke-linecap="round"/><g stroke="#F2EFE6" stroke-width="3"><path d="M42 90h0M42 80h0"/></g><path d="M38 86h8M38 76h8M38 66h8" stroke="#F2EFE6" stroke-width="3"/><path d="M66 46v8M74 46v8" stroke="#F2EFE6" stroke-width="3"/></svg>`},
+
+{name:"Plastic fork", recyclable:false,
+ why:"Plastic utensils are too small to sort &mdash; they end up as trash anyway.",
+ art:`<svg ${V}><path d="M60 102V54" stroke="#E8E8E2" stroke-width="13" stroke-linecap="round"/><path d="M60 102V54" stroke="#CFCFC7" stroke-width="1.4"/><path d="M44 22h32v24c0 9-7 15-16 15s-16-6-16-15z" fill="#E8E8E2" stroke="#CFCFC7" stroke-width="2"/><path d="M55 22v22M65 22v22" stroke="#F1EEE4" stroke-width="7" stroke-linecap="round"/><path d="M55 22v22M65 22v22" stroke="#CFCFC7" stroke-width="1.2"/></svg>`},
+
+{name:"Used paper plate", recyclable:false,
+ why:"Food-soiled paper is trash &mdash; the grease is the dealbreaker, not the paper.",
+ art:`<svg ${V}><ellipse cx="60" cy="64" rx="42" ry="26" fill="#F7F6F1" stroke="#B7B7B0" stroke-width="2"/><ellipse cx="60" cy="64" rx="30" ry="18" fill="#EFEBDF" stroke="#CFC9B9" stroke-width="1.5"/><g fill="#C0472F" opacity=".75"><ellipse cx="54" cy="60" rx="10" ry="6"/><circle cx="70" cy="68" r="4"/></g><circle cx="46" cy="70" r="3" fill="#C29A4E"/></svg>`},
+
+{name:"Used paper towel", recyclable:false,
+ why:"Once it's wet or greasy, paper can't be recycled. Trash it.",
+ art:`<svg ${V}><path d="M28 76c-4-12 6-16 4-28s14-20 26-14 12-12 26-6 12 22 6 30 2 20-10 24-20-2-30 0-18 4-22-6z" fill="#F7F6F1" stroke="#B7B7B0" stroke-width="2"/><path d="M46 52q8 10 16 2t14 8" fill="none" stroke="#DDD9CD" stroke-width="2"/><ellipse cx="66" cy="70" rx="11" ry="8" fill="#C2A88F" opacity=".6"/></svg>`},
+
+{name:"Greasy aluminum foil", recyclable:false,
+ why:"Food-covered foil is trash &mdash; the residue contaminates the whole load.",
+ art:`<svg ${V}><path d="M30 62l12-20 16 6 14-14 16 14 8 20-10 20-18 8-22-4-16-14z" fill="#DDE2E5" stroke="#9AA2A8" stroke-width="2"/><path d="M42 42l8 22-20 6M74 34l-16 30 28 8M58 84l4-20" fill="none" stroke="#B4BBC0" stroke-width="2"/><g fill="#C29A4E" opacity=".8"><circle cx="66" cy="56" r="5"/><circle cx="52" cy="72" r="4"/></g></svg>`},
+
+{name:"Juice pouch", recyclable:false,
+ why:"A foil-lined pouch is layered like a chip bag &mdash; trash.",
+ art:`<svg ${V}><path d="M36 36h48v58a4 4 0 01-4 4H40a4 4 0 01-4-4z" fill="#C0472F" stroke="#93331F" stroke-width="2"/><path d="M36 36h48v7H36z" fill="#DDE2E5"/><rect x="44" y="56" width="32" height="18" rx="3" fill="#F2EFE6"/><rect x="66" y="14" width="5" height="26" rx="2" fill="#DDA92F"/><path d="M68 40v-4" stroke="#A9801F" stroke-width="3"/></svg>`},
+
+{name:"Shredded paper", recyclable:false,
+ why:"The strips are too small to sort &mdash; bag them for the trash.",
+ art:`<svg ${V}><g stroke="#DAD4C2" stroke-width="6" stroke-linecap="round"><path d="M30 88q4-26 2-40M42 90q-2-30 4-46M54 88q6-28 2-46M66 90q-4-30 4-44M78 88q2-26-2-40M90 88q-6-24 0-34"/></g><g stroke="#EFEBDF" stroke-width="3" stroke-linecap="round"><path d="M36 88q2-24 0-34M60 88q4-24 0-38M84 88q-2-22 0-30"/></g></svg>`},
+
+{name:"Aerosol can", recyclable:false,
+ why:"Explicit keep-out on the town's list &mdash; pressurized cans can burst on the line.",
+ art:`<svg ${V}><path d="M40 40h40v50a5 5 0 01-5 5H45a5 5 0 01-5-5z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="40" y="52" width="40" height="24" fill="#3E9490"/><rect x="46" y="20" width="28" height="20" rx="3" fill="#565E63"/><rect x="53" y="14" width="14" height="8" rx="2" fill="#3B4145"/><path d="M76 20l10-6M78 26l12-2" stroke="#8E969C" stroke-width="2.5" stroke-linecap="round"/></svg>`},
+
+{name:"Paint can", recyclable:false,
+ why:"Paint is household hazardous waste &mdash; save it for the town's collection day.",
+ art:`<svg ${V}><path d="M30 44h60v44a5 5 0 01-5 5H35a5 5 0 01-5-5z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><ellipse cx="60" cy="44" rx="30" ry="9" fill="#DDE2E5" stroke="#8E969C" stroke-width="2"/><path d="M32 34a28 12 0 0156 0" fill="none" stroke="#8E969C" stroke-width="2.5"/><path d="M42 60h36v20H42z" fill="#2C6BA0"/><path d="M84 52q6 12 0 18t-8-6 8-12z" fill="#2C6BA0"/></svg>`},
+
+{name:"Motor oil bottle", recyclable:false,
+ why:"Oily containers stay out &mdash; used oil goes to the transfer station.",
+ art:`<svg ${V}><path d="M40 40h34c6 0 10 5 10 12v34a6 6 0 01-6 6H40a6 6 0 01-6-6V46a6 6 0 016-6z" fill="#3B4145" stroke="#22262A" stroke-width="2"/><path d="M74 30h10v12l-10 4z" fill="#565E63"/><rect x="40" y="56" width="36" height="24" fill="#DDA92F"/><rect x="45" y="63" width="26" height="5" fill="#3B4145"/></svg>`},
+
+{name:"Weed killer sprayer", recyclable:false,
+ why:"Pesticides are a listed keep-out &mdash; hazardous waste collection only.",
+ art:`<svg ${V}><path d="M40 48h36a5 5 0 015 5v37a5 5 0 01-5 5H40a5 5 0 01-5-5V53a5 5 0 015-5z" fill="#3E8A5C" stroke="#2C6641" stroke-width="2"/><rect x="42" y="60" width="32" height="22" fill="#F2EFE6"/><path d="M50 48V34h14v14" fill="none" stroke="#8E969C" stroke-width="4"/><path d="M64 34h16l6-8" fill="none" stroke="#8E969C" stroke-width="4" stroke-linecap="round"/><path d="M62 40v10" stroke="#8E969C" stroke-width="4"/><path d="M52 68l6-4v8z" fill="#C0472F"/></svg>`},
+
+{name:"Bleach bottle", note:"still has some in it", recyclable:false,
+ why:"Household cleaners are on the keep-out list &mdash; don't send chemicals down the line.",
+ art:`<svg ${V}><path d="M42 38h20v8c10 4 16 12 16 22v24a6 6 0 01-6 6H44a6 6 0 01-6-6V68c0-10 2-18 4-22z" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><rect x="42" y="26" width="20" height="14" rx="3" fill="#2C6BA0"/><rect x="42" y="62" width="34" height="24" fill="#4C8AC0"/><path d="M59 66l6 12h-12z" fill="#F2EFE6"/><rect x="57" y="80" width="4" height="4" fill="#F2EFE6"/></svg>`},
+
+{name:"Prescription pill bottle", recyclable:false,
+ why:"Prescription containers are a listed keep-out &mdash; use a pharmacy take-back box.",
+ art:`<svg ${V}><path d="M40 40h40v50a5 5 0 01-5 5H45a5 5 0 01-5-5z" fill="#D18C3E" stroke="#A5682A" stroke-width="2" opacity=".9"/><rect x="36" y="28" width="48" height="14" rx="3" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><rect x="44" y="54" width="32" height="30" fill="#F7F6F1"/><g fill="#9AA0A0"><rect x="48" y="60" width="24" height="3"/><rect x="48" y="67" width="24" height="3"/><rect x="48" y="74" width="14" height="3"/></g></svg>`},
+
+{name:"Light bulb", recyclable:false,
+ why:"Bulbs are on the keep-out list &mdash; the glass is the wrong kind and the metal fouls it.",
+ art:`<svg ${V}><path d="M60 20a24 24 0 0114 43c-3 3-4 5-4 9H50c0-4-1-6-4-9A24 24 0 0160 20z" fill="#E9F2F5" stroke="#9FBEC6" stroke-width="2"/><path d="M50 45c0-6 4-10 10-10" fill="none" stroke="#C2DCE4" stroke-width="3"/><path d="M52 62h16l-1 8H53z" fill="#C2C8CD" stroke="#8E969C" stroke-width="1.5"/><path d="M52 74h16l-2 8a4 4 0 01-4 3h-4a4 4 0 01-4-3z" fill="#9AA2A8" stroke="#767D82" stroke-width="1.5"/><path d="M54 50l6 8 6-10" fill="none" stroke="#DDA92F" stroke-width="2"/></svg>`},
+
+{name:"Broken window glass", recyclable:false,
+ why:"Window glass and mirrors melt differently than bottles &mdash; a listed keep-out.",
+ art:`<svg ${V}><rect x="24" y="28" width="72" height="64" rx="3" fill="#DCEEF3" stroke="#93B3BC" stroke-width="2"/><path d="M60 28l-10 30 24 6-16 28M60 58L30 50M74 64l22-14M50 58L28 84" fill="none" stroke="#8FAEB7" stroke-width="2.5"/><path d="M84 78l12 8-14 2z" fill="#C3DBE2" stroke="#93B3BC" stroke-width="1.5"/></svg>`},
+
+{name:"Drinking glass", recyclable:false,
+ why:"Only bottles and jars &mdash; drinking glasses are treated glass and ruin a batch.",
+ art:`<svg ${V}><path d="M40 30h40l-5 58a6 6 0 01-6 6H51a6 6 0 01-6-6z" fill="#DCEEF3" stroke="#93B3BC" stroke-width="2" opacity=".95"/><ellipse cx="60" cy="30" rx="20" ry="6" fill="#EDF6F8" stroke="#93B3BC" stroke-width="2"/><path d="M50 40l-2 46" stroke="#FFFFFF" stroke-width="4" opacity=".7"/></svg>`},
+
+{name:"Ceramic mug", note:"chipped one from the back of the cupboard", recyclable:false,
+ why:"Ceramics are named on the keep-out list. Donate it or trash it.",
+ art:`<svg ${V}><path d="M32 38h48v42a12 12 0 01-12 12H44a12 12 0 01-12-12z" fill="#2C6BA0" stroke="#1E4C74" stroke-width="2"/><path d="M80 48h8a13 13 0 010 26h-8" fill="none" stroke="#1E4C74" stroke-width="6"/><ellipse cx="56" cy="38" rx="24" ry="7" fill="#4C8AC0" stroke="#1E4C74" stroke-width="2"/><path d="M56 26q4-8 0-12M66 26q4-8 0-12" fill="none" stroke="#9FBEC6" stroke-width="2.5" stroke-linecap="round"/></svg>`},
+
+{name:"Dinner plate", recyclable:false,
+ why:"Ceramic, so it stays out &mdash; it never melts with the bottles and jars.",
+ art:`<svg ${V}><ellipse cx="60" cy="66" rx="44" ry="22" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><ellipse cx="60" cy="62" rx="44" ry="22" fill="#F7F6F1" stroke="#B7B7B0" stroke-width="2"/><ellipse cx="60" cy="62" rx="30" ry="14" fill="none" stroke="#D8D4C6" stroke-width="2"/><ellipse cx="60" cy="62" rx="20" ry="9" fill="none" stroke="#2C6BA0" stroke-width="2"/></svg>`},
+
+{name:"Kitchen knife", recyclable:false,
+ why:"Sharps are a listed keep-out &mdash; someone hand-sorts this stuff.",
+ art:`<svg ${V}><path d="M22 66l52-34 8 10-52 32z" fill="#DDE2E5" stroke="#9AA2A8" stroke-width="2"/><path d="M26 64l50-30" stroke="#B4BBC0" stroke-width="2"/><path d="M78 40l18-10a6 6 0 018 8L88 54z" fill="#3B4145" stroke="#22262A" stroke-width="2"/><circle cx="88" cy="42" r="2" fill="#8E969C"/></svg>`},
+
+{name:"Garden hose", recyclable:false,
+ why:"A classic tangler &mdash; it wraps around the sorting screens and shuts the plant down.",
+ art:`<svg ${V}><g fill="none" stroke="#3E8A5C" stroke-width="9" stroke-linecap="round"><circle cx="58" cy="62" r="28"/><circle cx="58" cy="62" r="15"/></g><path d="M86 62l16-10" stroke="#3E8A5C" stroke-width="9" stroke-linecap="round"/><path d="M100 54l10-6" stroke="#DDA92F" stroke-width="9" stroke-linecap="round"/></svg>`},
+
+{name:"Extension cord", recyclable:false,
+ why:"Cords are tanglers too &mdash; keep them out and bring metal to the transfer station.",
+ art:`<svg ${V}><g fill="none" stroke="#3B4145" stroke-width="7" stroke-linecap="round"><path d="M34 46c-12 8-8 22 6 22s24-8 34 0 6 24-8 24"/><circle cx="52" cy="80" r="14"/></g><path d="M28 44l-10-8" stroke="#3B4145" stroke-width="7" stroke-linecap="round"/><rect x="10" y="24" width="16" height="16" rx="3" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><path d="M15 30v4M21 30v4" stroke="#8E969C" stroke-width="2.5"/></svg>`},
+
+{name:"String of Christmas lights", recyclable:false,
+ why:"Tangler and electronics in one. The transfer station takes them, the bin doesn't.",
+ art:`<svg ${V}><path d="M14 40q22 26 46 0t46 22" fill="none" stroke="#3B4145" stroke-width="3"/><g><path d="M30 48l-5 12 10 4 3-12z" fill="#C0472F"/><path d="M52 56l-4 12 10 3 3-12z" fill="#3E8A5C"/><path d="M74 50l-5 12 10 4 3-12z" fill="#DDA92F"/><path d="M94 58l-4 12 10 3 3-12z" fill="#2C6BA0"/></g></svg>`},
+
+{name:"Old T-shirt", recyclable:false,
+ why:"Textiles are a keep-out &mdash; donate them or use a clothing drop box.",
+ art:`<svg ${V}><path d="M44 28l-24 12 8 18 12-6v42h40V52l12 6 8-18-24-12z" fill="#2C6BA0" stroke="#1E4C74" stroke-width="2"/><path d="M44 28a16 10 0 0032 0" fill="none" stroke="#1E4C74" stroke-width="2.5"/></svg>`},
+
+{name:"Sneakers", recyclable:false,
+ why:"Shoes count as textiles &mdash; donate the wearable ones, trash the rest.",
+ art:`<svg ${V}><path d="M18 78c0-10 8-14 14-20l10-14 12 6-4 10 22 6c10 3 20 6 26 12v6a4 4 0 01-4 4H22a4 4 0 01-4-4z" fill="#F2F2EE" stroke="#B7B7B0" stroke-width="2"/><path d="M18 78h84" stroke="#C0472F" stroke-width="5"/><path d="M48 56l14 4M44 64l16 5M40 72l18 5" stroke="#B7B7B0" stroke-width="2.5"/></svg>`},
+
+{name:"Toaster", recyclable:false,
+ why:"Appliances are on the keep-out list &mdash; they go to the bulky waste transfer station.",
+ art:`<svg ${V}><path d="M40 52V34a9 9 0 0118 0v18z" fill="#D9A55E" stroke="#A5742F" stroke-width="2"/><path d="M64 52V38a8 8 0 0116 0v14z" fill="#C99247" stroke="#A5742F" stroke-width="2"/><path d="M24 48h72a7 7 0 017 7v32a7 7 0 01-7 7H24a7 7 0 01-7-7V55a7 7 0 017-7z" fill="#C2C8CD" stroke="#8E969C" stroke-width="2"/><rect x="32" y="53" width="24" height="6" rx="3" fill="#565E63"/><rect x="62" y="53" width="24" height="6" rx="3" fill="#565E63"/><rect x="26" y="72" width="30" height="5" rx="2.5" fill="#8E969C"/><circle cx="84" cy="78" r="7" fill="#3B4145"/><path d="M84 74v4" stroke="#DDE2E5" stroke-width="2.4" stroke-linecap="round"/></svg>`},
+
+{name:"Old cell phone", recyclable:false,
+ why:"Electronics never go curbside &mdash; the transfer station takes them for free.",
+ art:`<svg ${V}><rect x="38" y="18" width="44" height="84" rx="8" fill="#3B4145" stroke="#22262A" stroke-width="2"/><rect x="43" y="27" width="34" height="62" rx="3" fill="#4C8AC0"/><rect x="54" y="22" width="12" height="3" rx="1.5" fill="#8E969C"/><circle cx="60" cy="95" r="4" fill="#8E969C"/><path d="M49 44h22M49 54h22M49 64h14" stroke="#DCEEF3" stroke-width="3"/></svg>`},
+
+{name:"AA batteries", recyclable:false,
+ why:"Batteries start fires in the trucks &mdash; take them to a hazardous waste drop-off.",
+ art:`<svg ${V}><g transform="rotate(-12 44 60)"><rect x="32" y="34" width="24" height="52" rx="3" fill="#3B4145" stroke="#22262A" stroke-width="2"/><rect x="32" y="46" width="24" height="18" fill="#C0472F"/><rect x="39" y="28" width="10" height="7" rx="2" fill="#C2C8CD"/></g><g transform="rotate(10 78 62)"><rect x="66" y="40" width="24" height="52" rx="3" fill="#3B4145" stroke="#22262A" stroke-width="2"/><rect x="66" y="52" width="24" height="18" fill="#DDA92F"/><rect x="73" y="34" width="10" height="7" rx="2" fill="#C2C8CD"/></g></svg>`},
+
+{name:"Banana peel", note:"and the rest of the dinner scraps", recyclable:false,
+ why:"Food is household rubbish &mdash; compost it or trash it, never the blue bin.",
+ art:`<svg ${V}><path d="M60 26c2 22-4 42-22 52 16 2 26-4 32-12 4 10 12 16 24 16-14-14-18-34-14-54z" fill="#DDA92F" stroke="#A9801F" stroke-width="2"/><path d="M58 26h8v-8h-8z" fill="#7A5227"/><path d="M60 34c0 18-6 34-16 42" fill="none" stroke="#C08F1E" stroke-width="2"/></svg>`},
+
+{name:"Diaper", recyclable:false,
+ why:"Household rubbish, plain and simple.",
+ art:`<svg ${V}><path d="M26 34h68v14c0 24-16 40-34 48-18-8-34-24-34-48z" fill="#F7F6F1" stroke="#B7B7B0" stroke-width="2"/><path d="M26 34h68v9H26z" fill="#DCEEF3" stroke="#B7B7B0" stroke-width="2"/><path d="M16 37h11v13H16zM93 37h11v13H93z" fill="#E4E1D5" stroke="#B7B7B0" stroke-width="2"/><path d="M42 58q18 9 36 0" fill="none" stroke="#C2DCE4" stroke-width="3"/><path d="M46 72q14 7 28 0" fill="none" stroke="#E0DCD0" stroke-width="3"/></svg>`},
+
+{name:"Five-gallon bucket", recyclable:false,
+ why:"Plastic containers have to be under three gallons here &mdash; this one's too big.",
+ art:`<svg ${V}><path d="M30 42h60l-8 50a5 5 0 01-5 4H43a5 5 0 01-5-4z" fill="#DDA92F" stroke="#A9801F" stroke-width="2"/><ellipse cx="60" cy="42" rx="30" ry="9" fill="#F0D48A" stroke="#A9801F" stroke-width="2"/><path d="M32 40C36 22 84 22 88 40" fill="none" stroke="#8E969C" stroke-width="3"/><path d="M40 62h40" stroke="#C08F1E" stroke-width="2.5"/></svg>`},
+
+{name:"Grass clippings", recyclable:false,
+ why:"Yard waste has its own collection &mdash; it doesn't belong with bottles and paper.",
+ art:`<svg ${V}><ellipse cx="60" cy="92" rx="44" ry="8" fill="#2C6641" opacity=".3"/><g stroke="#3E8A5C" stroke-width="5" stroke-linecap="round" fill="none"><path d="M26 92q4-24 18-32M40 94q0-26 12-36M56 92q-2-28 4-38M72 94q4-26 16-34M86 92q6-20 14-26M32 94q-6-16-14-22M76 94q12-14 24-14"/></g><g stroke="#69B583" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M48 94q0-20 6-28M64 94q2-22 8-28M36 94q0-14 4-20"/></g></svg>`},
+
+{name:"Scrap metal pipe", recyclable:false,
+ why:"Scrap metal stays out of the curbside bin &mdash; the transfer station takes it.",
+ art:`<svg ${V}><g transform="rotate(-20 60 60)"><rect x="24" y="50" width="72" height="22" fill="#9AA2A8" stroke="#767D82" stroke-width="2"/><rect x="24" y="46" width="12" height="30" rx="2" fill="#C2C8CD" stroke="#767D82" stroke-width="2"/><rect x="84" y="46" width="12" height="30" rx="2" fill="#C2C8CD" stroke="#767D82" stroke-width="2"/><path d="M40 56h40" stroke="#B4BBC0" stroke-width="3"/></g></svg>`},
+
+{name:"Wire coat hanger", recyclable:false,
+ why:"Another tangler &mdash; give them back to the dry cleaner instead.",
+ art:`<svg ${V}><path d="M60 34c0-8 12-8 12 0 0 6-6 6-8 10l-2 6" fill="none" stroke="#9AA2A8" stroke-width="4" stroke-linecap="round"/><path d="M62 50L22 84h76z" fill="none" stroke="#9AA2A8" stroke-width="4" stroke-linejoin="round"/><path d="M22 84h76" stroke="#9AA2A8" stroke-width="4" stroke-linecap="round"/></svg>`}
+];
+
+/* ---------- art used by the verdict faces ---------- */
+const SNAKE = `<svg viewBox="0 0 220 190" role="img" aria-label="A coiled rattlesnake shaking its tail">
+<defs>
+  <linearGradient id="rsBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#DCAE73"/><stop offset=".45" stop-color="#BC8044"/><stop offset="1" stop-color="#7E4C1D"/>
+  </linearGradient>
+  <linearGradient id="rsTail" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D2A468"/><stop offset="1" stop-color="#8A5624"/>
+  </linearGradient>
+  <linearGradient id="rsHead" x1=".2" y1="0" x2=".6" y2="1">
+    <stop offset="0" stop-color="#E0B67D"/><stop offset=".6" stop-color="#B37B3D"/><stop offset="1" stop-color="#8E5822"/>
+  </linearGradient>
+  <radialGradient id="rsEye" cx=".38" cy=".32" r=".85">
+    <stop offset="0" stop-color="#F8DE97"/><stop offset="1" stop-color="#C4851C"/>
+  </radialGradient>
+</defs>
+
+<ellipse cx="118" cy="163" rx="86" ry="11" fill="#3A2410" opacity=".13"/>
+
+<!-- tail -->
+<path d="M54 124C36 116 25 98 29 81" fill="none" stroke="#4E3016" stroke-width="26" stroke-linecap="round"/>
+<path d="M54 124C36 116 25 98 29 81" fill="none" stroke="url(#rsTail)" stroke-width="20" stroke-linecap="round"/>
+<path d="M54 124C36 116 25 98 29 81" fill="none" stroke="#6E4119" stroke-width="20" stroke-dasharray="9 13" opacity=".65"/>
+<path d="M29 84C30 77 29 72 28 68" fill="none" stroke="#4E3016" stroke-width="17" stroke-linecap="round"/>
+<path d="M29 84C30 77 29 72 28 68" fill="none" stroke="#B5854C" stroke-width="12" stroke-linecap="round"/>
+
+<!-- rattle motion -->
+<path d="M12 40q-9 11 0 24M4 32q-12 15 0 32" fill="none" stroke="#9A7440" stroke-width="3.2" stroke-linecap="round" opacity=".45"/>
+<path d="M46 40q9 11 0 24M54 32q12 15 0 32" fill="none" stroke="#9A7440" stroke-width="3.2" stroke-linecap="round" opacity=".45"/>
+
+<g class="rattle" stroke="#6E4E24" stroke-width="2" stroke-linejoin="round">
+  <path d="M16 63L20 54L38 54L42 63L38 72L20 72Z" fill="#CFAC77"/>
+  <path d="M17 52L21 44L37 44L41 52L37 60L21 60Z" fill="#D6B482"/>
+  <path d="M18 42L22 35L36 35L40 42L36 49L22 49Z" fill="#DCBB8B"/>
+  <path d="M19 33L23 27L35 27L39 33L35 39L23 39Z" fill="#E1C294"/>
+  <path d="M20 25L24 20L34 20L38 25L34 30L24 30Z" fill="#E7CA9E"/>
+</g>
+
+<!-- coil -->
+<path d="M52 124C28 108 40 74 84 64C128 54 182 66 198 92C212 116 196 140 162 148C128 156 90 150 74 136C60 124 68 106 94 100C120 94 146 102 152 118" fill="none" stroke="#4E3016" stroke-width="31" stroke-linecap="round"/>
+<path d="M52 124C28 108 40 74 84 64C128 54 182 66 198 92C212 116 196 140 162 148C128 156 90 150 74 136C60 124 68 106 94 100C120 94 146 102 152 118" fill="none" stroke="url(#rsBody)" stroke-width="25" stroke-linecap="round"/>
+<path d="M52 124C28 108 40 74 84 64C128 54 182 66 198 92C212 116 196 140 162 148C128 156 90 150 74 136C60 124 68 106 94 100C120 94 146 102 152 118" fill="none" stroke="#7A4A20" stroke-width="25" stroke-dasharray="14 18" opacity=".82"/>
+<path d="M52 124C28 108 40 74 84 64C128 54 182 66 198 92C212 116 196 140 162 148C128 156 90 150 74 136C60 124 68 106 94 100C120 94 146 102 152 118" fill="none" stroke="#EDD3A6" stroke-width="9" stroke-dasharray="9 23" stroke-dashoffset="-3" opacity=".45"/>
+
+<!-- neck -->
+<path d="M152 118C164 100 159 73 140 59" fill="none" stroke="#4E3016" stroke-width="27" stroke-linecap="round"/>
+<path d="M152 118C164 100 159 73 140 59" fill="none" stroke="url(#rsBody)" stroke-width="21" stroke-linecap="round"/>
+<path d="M152 118C164 100 159 73 140 59" fill="none" stroke="#7A4A20" stroke-width="21" stroke-dasharray="11 15" opacity=".75"/>
+
+<!-- head -->
+<g transform="translate(133,62) rotate(-24)">
+  <path d="M0 2C-3-12 9-24 26-24C45-24 57-13 57 0C57 13 42 22 24 22C9 22 1 13 0 2Z" fill="#4E3016"/>
+  <path d="M2 2C0-10 11-21 26-21C43-21 54-11 54 0C54 11 40 19 24 19C10 19 3 12 2 2Z" fill="url(#rsHead)"/>
+  <path d="M10-9C17-18 36-20 47-11C39-17 20-17 10-9Z" fill="#EFD3A4" opacity=".45"/>
+  <path d="M16-15C25-20 38-20 46-13" fill="none" stroke="#6B4522" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="42" cy="7" rx="4.2" ry="3" fill="#5E3A18" opacity=".75"/>
+  <ellipse cx="34" cy="-6" rx="6.8" ry="5.8" fill="url(#rsEye)" stroke="#4E3016" stroke-width="1.9"/>
+  <ellipse cx="34" cy="-6" rx="1.8" ry="4.8" fill="#1E1409"/>
+  <circle cx="31.4" cy="-8.6" r="1.6" fill="#FFF" opacity=".92"/>
+  <circle cx="52" cy="-3" r="1.7" fill="#4E3016"/>
+  <path d="M54 1C51 10 39 16 25 17" fill="none" stroke="#4E3016" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M56 4l15 3m0 0l11-4m-11 4l9 6" fill="none" stroke="#C4302B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>`;
+
+const BIN = `<svg viewBox="0 0 200 160" role="img" aria-label="A recycling bin">
+<ellipse cx="100" cy="148" rx="66" ry="8" fill="#00000016"/>
+<path d="M46 52h108l-10 88a7 7 0 01-7 6H63a7 7 0 01-7-6z" fill="#2C7A4B"/>
+<path d="M100 52h54l-10 88a7 7 0 01-7 6h-37z" fill="#00000014"/>
+<rect x="38" y="38" width="124" height="15" rx="6" fill="#215F3A"/>
+<g stroke="#EAF3EC" stroke-width="11" stroke-linecap="round" fill="none">
+  <path d="M79 112L91 88"/><path d="M105 84L117 104"/><path d="M120 120L92 120"/>
+</g>
+<g fill="#EAF3EC">
+  <g transform="translate(100,72) rotate(-61.6)"><path d="M0 0L-18 -10L-18 10z"/></g>
+  <g transform="translate(126,120) rotate(61.6)"><path d="M0 0L-18 -10L-18 10z"/></g>
+  <g transform="translate(74,120) rotate(180)"><path d="M0 0L-18 -10L-18 10z"/></g>
+</g>
+</svg>`;
+
+const ICON_YES = `<svg viewBox="56 50 88 94"><g stroke="currentColor" stroke-width="15" stroke-linecap="round" fill="none"><path d="M70 116L89 81"/><path d="M111 81L125 105"/><path d="M130 124L86 124"/></g><g fill="currentColor"><g transform="translate(100,62) rotate(-60)"><path d="M0 0L-22 -13L-22 13z"/></g><g transform="translate(136,124) rotate(60)"><path d="M0 0L-22 -13L-22 13z"/></g><g transform="translate(64,124) rotate(180)"><path d="M0 0L-22 -13L-22 13z"/></g></g></svg>`;
+const ICON_NO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.4 12.2a1.8 1.8 0 01-1.8 1.6H8.2a1.8 1.8 0 01-1.8-1.6z"/><path d="M3.5 7h17M9.5 7V4.4h5V7"/></svg>`;
+
+/* ---------- state ---------- */
+const KEY = "southington-recycle-v1";
+const $ = id => document.getElementById(id);
+let S = null, flipped = false, current = null, locked = false;
+
+function freshState(){
+  const order = ITEMS.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  return {queue:order, right:0, wrong:0, mastered:0, total:ITEMS.length, started:false};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.queue) || s.total !== ITEMS.length) return null;
+    return s;
+  }catch(e){ return null; }
+}
+
+/* ---------- rendering ---------- */
+function hiddenFace(){ return flipped ? $("faceA") : $("faceB"); }
+function flip(html){
+  const f = hiddenFace();
+  f.innerHTML = html;
+  flipped = !flipped;
+  $("flipper").classList.toggle("flipped", flipped);
+}
+function paintCurrentFace(html){
+  (flipped ? $("faceB") : $("faceA")).innerHTML = html;
+}
+
+function updateHud(){
+  $("scoreRight").textContent = S.right;
+  $("scoreWrong").textContent = S.wrong;
+  const done = S.mastered, total = S.total;
+  $("meterLabel").textContent = done + " of " + total + " sorted";
+  $("meterFill").style.width = (done/total*100) + "%";
+}
+
+const introHTML = `<div class="intro">
+  <div class="logo"><span class="t">Trash</span><span class="or">or</span><span class="r">Recycle</span></div>
+  <p class="tagline">Seventy-eight things that turn up in a kitchen. Which ones actually belong in the blue bin?</p>
+  <span class="stamp">Southington &middot; CT</span>
+</div>`;
+
+function questionHTML(item, n){
+  return `<div class="qhead"><span>Item ${n}</span><span>Bin or barrel?</span></div>
+  <div class="plate">${item.art}</div>
+  <div class="qname"><h2>${item.name}</h2>${item.note?`<p>${item.note}</p>`:""}</div>`;
+}
+
+function verdictHTML(item, correct){
+  const call = item.recyclable ? "It goes in the recycle bin." : "It does not go in the recycle bin.";
+  return `<div class="verdict ${correct?"ok":"no"}">
+    <div class="vart">${correct?BIN:SNAKE}</div>
+    <div class="vtitle">${correct?"That's right":"That's wrong"}</div>
+    <div class="vcall">${call}</div>
+    <div class="vwhy">${item.why}</div>
+  </div>`;
+}
+
+function summaryHTML(){
+  const asked = S.right + S.wrong;
+  const pct = asked ? Math.round(S.right/asked*100) : 0;
+  return `<div class="sum">
+    <div class="big">${pct}<span style="font-size:.4em">%</span></div>
+    <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-2);margin-top:6px">Accuracy this round</div>
+    <div class="sumrow">
+      <div>Right<b>${S.right}</b></div>
+      <div>Wrong<b>${S.wrong}</b></div>
+      <div>Sorted<b>${S.mastered}</b></div>
+    </div>
+    <p class="vwhy" style="margin-top:18px">${pct>=90?"You could work the sorting line.":pct>=70?"Solid. The tricky ones are the bags, the foam and the pizza box.":"Worth another lap &mdash; the plastics are where most people slip."}</p>
+  </div>`;
+}
+
+/* ---------- controls, driven by phase ---------- */
+let phase = "intro", lastWrong = false, confirming = false;
+
+function askText(){
+  if(confirming) return "Start over? Your score resets to zero.";
+  if(phase === "question") return "Does this go in the recycle bin?";
+  if(phase === "verdict" && lastWrong) return "It'll come back around later.";
+  return "";
+}
+
+function renderControls(){
+  const c = $("controls");
+  if(confirming){
+    c.innerHTML = `<button class="btn quiet" id="cKeep">Keep playing</button>` +
+                  `<button class="btn quiet danger" id="cGo">Start over</button>`;
+    $("cKeep").onclick = () => { confirming = false; refresh(); };
+    $("cGo").onclick = () => { confirming = false; S = freshState(); save(); showIntro(); };
+  } else if(phase === "intro"){
+    c.innerHTML = `<button class="btn yes solo" id="start" style="flex:1">Let's play</button>`;
+    $("start").onclick = nextItem;
+  } else if(phase === "question"){
+    c.innerHTML = `<button class="btn" id="btnNo">${ICON_NO}No</button>` +
+                  `<button class="btn yes" id="btnYes">${ICON_YES}Yes</button>`;
+    $("btnYes").onclick = () => answer(true);
+    $("btnNo").onclick = () => answer(false);
+  } else if(phase === "verdict"){
+    c.innerHTML = `<button class="btn solo" id="btnNext" style="flex:1">${S.queue.length ? "Next item" : "See my score"}</button>`;
+    $("btnNext").onclick = nextItem;
+  } else {
+    c.innerHTML = `<button class="btn yes solo" id="again" style="flex:1">Play again</button>`;
+    $("again").onclick = () => { S = freshState(); save(); updateHud(); nextItem(); };
+  }
+  $("restartBtn").hidden = (phase === "intro" && !S.right && !S.wrong);
+}
+
+function refresh(){ $("ask").textContent = askText(); renderControls(); }
+
+/* ---------- flow ---------- */
+function showIntro(){
+  phase = "intro"; lastWrong = false; locked = false;
+  paintCurrentFace(introHTML);
+  updateHud(); refresh();
+}
+
+function nextItem(){
+  if(!S.queue.length){ finish(); return; }
+  locked = false;
+  current = ITEMS[S.queue[0]];
+  phase = "question";
+  flip(questionHTML(current, S.mastered + 1));
+  refresh();
+  S.started = true; save();
+}
+
+function answer(said){
+  if(locked || confirming) return;
+  locked = true;
+  const correct = (said === current.recyclable);
+  const idx = S.queue.shift();
+  if(correct){
+    S.right++; S.mastered++;
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
+  }else{
+    S.wrong++;
+    const lo = Math.min(3, S.queue.length);
+    const pos = lo + Math.floor(Math.random() * (S.queue.length - lo + 1));
+    S.queue.splice(pos, 0, idx);
+  }
+  lastWrong = !correct;
+  phase = "verdict";
+  flip(verdictHTML(current, correct));
+  updateHud(); refresh(); save();
+}
+
+function finish(){
+  phase = "summary";
+  flip(summaryHTML());
+  refresh();
+  try{ localStorage.removeItem(KEY); }catch(e){}
+}
+
+$("restartBtn").onclick = () => { confirming = true; refresh(); };
+
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if(k === "escape" && confirming){ confirming = false; refresh(); return; }
+  const y = $("btnYes"), n = $("btnNo"), nx = $("btnNext") || $("start") || $("again");
+  if(k === "y" && y) y.click();
+  else if(k === "n" && n) n.click();
+  else if((k === "enter" || k === " ") && nx && document.activeElement === document.body){ e.preventDefault(); nx.click(); }
+});
+
+/* ---------- confetti ---------- */
+const cv = $("confetti"), ctx = cv.getContext("2d");
+let bits = [], raf = null;
+function sizeCanvas(){
+  const d = window.devicePixelRatio || 1;
+  cv.width = innerWidth * d; cv.height = innerHeight * d;
+  ctx.setTransform(d,0,0,d,0,0);
+}
+sizeCanvas(); addEventListener("resize", sizeCanvas);
+function burst(){
+  const cs = ["#2C7A4B","#0A5B9E","#BC5424","#DDA92F","#17211C"];
+  const cx = innerWidth/2, cy = innerHeight*0.42;
+  for(let i=0;i<110;i++){
+    const a = Math.random()*Math.PI*2, sp = 3 + Math.random()*9;
+    bits.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,
+      w:4+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,
+      vr:(Math.random()-.5)*.4,c:cs[i%cs.length],life:0});
+  }
+  if(bits.length > 460) bits.splice(0, bits.length - 460);
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  bits = bits.filter(b => b.life < 150 && b.y < innerHeight + 40);
+  for(const b of bits){
+    b.life++; b.vy += .32; b.vx *= .992; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+    ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.r);
+    ctx.globalAlpha = Math.max(0, 1 - b.life/150);
+    ctx.fillStyle = b.c; ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h); ctx.restore();
+  }
+  if(bits.length) raf = requestAnimationFrame(tick);
+  else { raf = null; ctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---------- boot ---------- */
+const saved = load();
+S = saved || freshState();
+updateHud();
+if(saved && saved.started && saved.queue.length){ nextItem(); }
+else { showIntro(); }
+</script>
+
+</body>
+</html>
